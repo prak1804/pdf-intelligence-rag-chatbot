@@ -16,6 +16,7 @@ sys.path.insert(0, str(Path(__file__).parent.parent))
 
 import rag_backend
 from document_processor import (
+    Chunk,
     CorruptedPDFError,
     EmptyPDFError,
     EncryptedPDFError,
@@ -35,8 +36,10 @@ from rag_backend import (
     RateLimitError,
     Turn,
     answer_question,
+    best_snippet,
+    resolve_citations,
 )
-from retrieval import DocumentIndex, Embedder, reciprocal_rank_fusion, tokenize
+from retrieval import DocumentIndex, Embedder, SearchResult, reciprocal_rank_fusion, tokenize
 
 HEAT_PUMP = [
     "A heat pump moves thermal energy from a cold place to a warm place. "
@@ -348,12 +351,14 @@ def test_gemini_failures_become_clear_errors(monkeypatch, failure, expected, cal
     assert len(attempts) == calls
 
 
-def test_temporary_failure_is_retried(monkeypatch):
+def test_busy_model_falls_back_to_the_other(monkeypatch):
     monkeypatch.setattr(rag_backend.time, "sleep", lambda seconds: None)
     client = GeminiClient(api_key="test")
     outcomes = [api_error(503), type("Response", (), {"text": " fine "})()]
+    models = []
 
     def flaky(**kwargs):
+        models.append(kwargs["model"])
         outcome = outcomes.pop(0)
         if isinstance(outcome, Exception):
             raise outcome
@@ -361,3 +366,23 @@ def test_temporary_failure_is_retried(monkeypatch):
 
     monkeypatch.setattr(client._client.models, "generate_content", flaky)
     assert client.generate("instructions", "prompt") == "fine"
+    assert models == [client.model, client.fallback]
+
+
+def test_snippet_shows_the_sentence_with_the_answer():
+    passage = (
+        "SBERT adds a pooling operation to the output of BERT to derive a fixed sized embedding. "
+        "We experiment with three pooling strategies: using the output of the CLS token, computing "
+        "the mean of all output vectors, and computing a maximum over time of the output vectors. "
+        "The default configuration is MEAN."
+    )
+    claim = "The default configuration for the pooling strategy in SBERT is MEAN"
+    assert "The default configuration is MEAN." in best_snippet(passage, [claim], max_chars=200)
+
+
+def test_citation_marker_does_not_affect_the_snippet():
+    chunks = [Chunk(str(n), "d", "a.pdf", n, "Other text.") for n in (1, 2)]
+    passage = "3 Model section. " + "It has many parts. " * 18 + "The default is MEAN."
+    chunks.append(Chunk("3", "d", "a.pdf", 3, passage))
+    _, citations = resolve_citations("MEAN [3].", [SearchResult(c, 1.0) for c in chunks])
+    assert "MEAN" in citations[0].snippet
