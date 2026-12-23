@@ -150,8 +150,11 @@ def _rejoin(left: str, right: str, vocabulary: Counter) -> str:
 
     A hyphen at a line end may also be a real one ("task-\\nspecific"), so use
     whichever spelling the rest of the document uses more, and join by default.
+    Abbreviations keep their hyphen ("CLS-\\ntoken").
     """
     joined, hyphenated = left + right, f"{left}-{right}"
+    if len(left) > 1 and left.isupper():
+        return hyphenated
     if vocabulary[hyphenated.lower()] > vocabulary[joined.lower()]:
         return hyphenated
     return joined

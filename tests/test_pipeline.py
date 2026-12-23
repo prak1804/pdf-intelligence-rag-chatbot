@@ -123,11 +123,12 @@ def test_invalid_chunk_settings():
 
 
 def test_line_break_hyphens_and_ligatures():
-    text = "The transla-\ntion model needs \ufb01ne tuning. A translation is good."
+    text = "The transla-\ntion model needs \ufb01ne tuning. A translation has a CLS-\ntoken."
     pdf = pymupdf.open()
     pdf.new_page().insert_htmlbox(pymupdf.Rect(50, 50, 550, 300), text.replace("\n", "<br>"))
     page = load_pdf(pdf.tobytes(), "a.pdf").pages[1]
     assert "The translation model" in page and "fine tuning" in page
+    assert "CLS-token" in page
 
 
 @pytest.mark.parametrize(
