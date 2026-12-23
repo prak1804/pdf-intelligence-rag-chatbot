@@ -918,7 +918,7 @@
       "id": "q32",
       "style": "exact_term",
       "question": "Which generator model does RAG use and how many parameters does it have?",
-      "expected_answer": "BART-large, with 400M parameters.",
+      "expected_answer": "BART-large, with 400M parameters (406M in the appendix).",
       "key_facts": [
         [
           "BART"

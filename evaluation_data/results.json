@@ -1443,5 +1443,25 @@
         }
       }
     }
+  },
+  "answers": {
+    "model": "gemini-3.5-flash-lite",
+    "judge_model": "gemini-3.1-flash-lite",
+    "top_k": 5,
+    "chunk_size": 800,
+    "chunk_overlap": 150,
+    "prompt": "605ba9d3",
+    "semantic": {
+      "answer_correctness_llm_judge": 0.7875,
+      "answer_correctness_key_facts": 0.75,
+      "citation_correctness": 0.775,
+      "unanswerable_declined": 1.0
+    },
+    "hybrid": {
+      "answer_correctness_llm_judge": 0.8625,
+      "answer_correctness_key_facts": 0.85,
+      "citation_correctness": 0.825,
+      "unanswerable_declined": 1.0
+    }
   }
 }

@@ -37,7 +37,7 @@ Reply with one word:
 CORRECT if it contains every key point of the reference and contradicts none of them,
 PARTIAL if it contains some key points and contradicts none,
 WRONG otherwise."""
-JUDGE_MODEL = "gemini-3.6-flash"  # stronger than the model that writes the answers
+JUDGE_MODEL = "gemini-3.1-flash-lite"  # not the model that writes the answers
 JUDGE_POINTS = {"CORRECT": 1.0, "PARTIAL": 0.5, "WRONG": 0.0}
 
 

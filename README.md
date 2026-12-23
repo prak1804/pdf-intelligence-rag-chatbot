@@ -139,13 +139,29 @@ What this shows:
 ### Answer results
 
 <!-- ANSWERS -->
-Answer correctness and citation correctness are measured by `python evaluation.py --answers`. This run is still pending, so no numbers are reported yet.
+`gemini-3.5-flash-lite` answered all 46 questions twice, once with the top five chunks of semantic search and once with those of hybrid search:
+
+| Search | Answer correctness (graded by Gemini) | Answers with all key facts (text match) | Citation correctness | Unanswerable questions declined |
+|---|---|---|---|---|
+| Semantic only | 0.787 | 0.750 | 0.775 | 6 of 6 |
+| Hybrid | **0.863** | **0.850** | **0.825** | 6 of 6 |
+
+- **Answer correctness**: a second model, `gemini-3.1-flash-lite`, compares each answer with the reference. Correct counts 1, partly correct 0.5, wrong 0.
+- **Citation correctness**: share of the 40 answerable questions where the cited chunks contain the evidence for every needed fact.
+
+What this shows:
+
+- Better retrieval gave better answers. With hybrid search, 4 of the 40 answerable questions got a "not found" reply, against 6 with semantic search. In these cases search had not found the needed passage, or not all of them.
+- All 80 graded answers were also read against the references during development, with AI assistance. In the hybrid answers this found two grades that were too generous. In q18 the main answer is right, but the answer goes on to label scores from the paper's development set as test scores. In q39 only half of the comparison is answered. Counting both as partly correct gives 0.838 instead of 0.863.
+
+Every answer, citation and grade is in [`evaluation_data/answers.json`](evaluation_data/answers.json).
 
 ### Limits of this evaluation
 
 - The questions were written for this project with AI assistance, and four machine learning papers do not represent all PDFs.
 - After a first run, the top five results of all three methods were reviewed, and passages that did state the answer but had not been labelled were added as evidence. The labels treat all methods alike, but may still be incomplete.
-- With `--answers`, Gemini grades answers that Gemini wrote, which can be too lenient. A second check that only looks for the key facts by text match is reported next to it. That one can be too strict or miss a wrong statement.
+- Gemini grades answers that Gemini wrote, and the grader is a small model, because the larger ones were overloaded on the free tier. As the two cases above show, it can be too lenient. The text match does not depend on a model, but it can be too strict or miss a wrong statement.
+- The answers come from one run. Another run can give slightly different results.
 
 ## Run it locally
 
@@ -202,7 +218,8 @@ python evaluation.py --answers        # also grades Gemini's answers
 ## Limitations and next steps
 
 - Scanned PDFs need OCR first. Images and charts are not read.
-- Tables are extracted as plain text, so questions about single cells can fail.
+- Tables are extracted as plain text, so questions about single cells can fail or mix up columns.
+- A question that combines topics from several documents is searched as one query, so passages for one part can be missed. Asking the parts separately works better.
 - `all-MiniLM-L6-v2` works best in English.
 - Documents are gone when the session ends.
 - A cross-encoder that re-ranks the merged results is the most promising next step, because the right chunk is often retrieved but not ranked first.
