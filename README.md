@@ -4,7 +4,7 @@ A chatbot that answers questions about your PDFs and shows the exact page each a
 
 <!-- DEPLOYMENT -->
 
-![Application](assets/screenshots/documents.png)
+![An answer with its source](assets/screenshots/answer.png)
 
 ## The problem
 
@@ -20,6 +20,20 @@ Finding one fact in a long report or paper is slow. A general chatbot is fast, b
 - A view of how each passage was found, with its rank in both searches.
 - A reproducible evaluation that compares semantic, keyword and hybrid search.
 - Clear messages for empty, damaged, scanned, password-protected and duplicate files, and for API key and rate limit problems.
+
+## Screenshots
+
+**The cited page with the passage highlighted**
+
+![Highlighted page](assets/screenshots/source_page.png)
+
+**A follow-up question, and how its passages were found**
+
+![Follow-up question](assets/screenshots/follow_up.png)
+
+**A question the documents do not answer**
+
+![Not found](assets/screenshots/not_found.png)
 
 ## Technology
 
@@ -157,7 +171,7 @@ The first start downloads the embedding model (about 90 MB).
 | Variable | Purpose |
 |---|---|
 | `GEMINI_API_KEY` | Required to generate answers |
-| `GEMINI_MODEL` | Optional. The default is `gemini-3.6-flash` |
+| `GEMINI_MODEL` | Optional. The default is `gemini-3.5-flash-lite`, with `gemini-3.6-flash` as a fallback when it is busy |
 | `EMBEDDING_MODEL_PATH` | Optional. A local copy of the embedding model, for offline use |
 
 Tests and evaluation:
