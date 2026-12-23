@@ -5,6 +5,7 @@ from __future__ import annotations
 import html
 import logging
 import os
+import re
 
 import streamlit as st
 from dotenv import load_dotenv
@@ -179,7 +180,8 @@ def show_sidebar() -> tuple[str, int]:
 
 
 def show_answer(answer: Answer, key: int) -> None:
-    st.markdown(answer.text.replace("$", r"\$"))  # keep prices from rendering as LaTeX
+    # A "$" before a digit is a price. Other "$" signs may enclose a formula.
+    st.markdown(re.sub(r"\$(?=\d)", r"\\$", answer.text))
     if answer.found and not answer.citations:
         st.warning("This answer came without a source reference. Check it before relying on it.")
     if answer.citations:
