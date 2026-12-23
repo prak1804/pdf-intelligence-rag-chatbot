@@ -37,6 +37,7 @@ Reply with one word:
 CORRECT if it contains every key point of the reference and contradicts none of them,
 PARTIAL if it contains some key points and contradicts none,
 WRONG otherwise."""
+JUDGE_MODEL = "gemini-3.6-flash"  # stronger than the model that writes the answers
 JUDGE_POINTS = {"CORRECT": 1.0, "PARTIAL": 0.5, "WRONG": 0.0}
 
 
@@ -169,51 +170,71 @@ def evaluate_retrieval(index: DocumentIndex, questions: list[dict]) -> dict:
 # --- answer metrics ---------------------------------------------------------
 
 
-def generate_answers(index: DocumentIndex, questions: list[dict], top_k: int, delay: float):
-    """Answer and grade every question. Progress is saved, so a quota stop can be resumed."""
-    from rag_backend import GeminiClient, answer_question
-
-    client = GeminiClient(attempts=5)
-    settings = {"model": client.model, "top_k": top_k, "chunk_size": index.chunk_size,
-                "chunk_overlap": index.chunk_overlap}
+def load_records(settings: dict) -> dict:
+    """Return saved answers if they were made with the same settings."""
     saved = json.loads(ANSWERS_FILE.read_text(encoding="utf-8")) if ANSWERS_FILE.exists() else {}
-    records = saved["records"] if saved.get("settings") == settings else {}
+    return saved["records"] if saved.get("settings") == settings else {}
 
-    for mode in ANSWER_MODES:
-        for number, q in enumerate(questions, start=1):
-            key = f"{mode}/{q['id']}"
-            if key in records:
-                continue
-            print(f"  {mode} {number}/{len(questions)}", end="\r", flush=True)
-            answer = answer_question(client, index, q["question"], top_k=top_k, mode=mode)
-            time.sleep(delay)
-            verdict = None
-            if q["evidence"]:
-                verdict = "WRONG"
-                if answer.found:
-                    verdict = client.generate(
-                        JUDGE_INSTRUCTIONS,
-                        f"Question: {q['question']}\n\nReference answer: {q['expected_answer']}"
-                        f"\n\nAnswer to grade: {answer.text}",
-                    ).strip(" .*").upper()
-                    time.sleep(delay)
-            records[key] = {
-                "question": q["question"],
-                "expected": q["expected_answer"],
-                "answer": answer.text,
-                "found": answer.found,
-                "judge": verdict,
-                "citations": [
-                    {"filename": c.chunk.filename, "page": c.chunk.page,
-                     "chunk_id": c.chunk.chunk_id}
-                    for c in answer.citations
-                ],
-            }
-            ANSWERS_FILE.write_text(
-                json.dumps({"settings": settings, "records": records}, indent=2,
-                           ensure_ascii=False),
-                encoding="utf-8",
-            )
+
+def save_records(settings: dict, records: dict) -> None:
+    content = {"settings": settings, "records": records}
+    ANSWERS_FILE.write_text(json.dumps(content, indent=2, ensure_ascii=False), encoding="utf-8")
+
+
+def generate_answers(index: DocumentIndex, questions: list[dict], top_k: int, delay: float):
+    """Answer every question, then grade the answers.
+
+    Each step is saved, so a run that hits the usage limit can be continued. No
+    fallback model is used, because all answers must come from the same model.
+    """
+    from rag_backend import ANSWER_INSTRUCTIONS, GeminiClient, answer_question
+
+    writer = GeminiClient(fallback=None, attempts=5)
+    judge = GeminiClient(model=JUDGE_MODEL, fallback=None, attempts=5)
+    settings = {"model": writer.model, "judge_model": judge.model, "top_k": top_k,
+                "chunk_size": index.chunk_size, "chunk_overlap": index.chunk_overlap,
+                "prompt": hashlib.sha256(ANSWER_INSTRUCTIONS.encode()).hexdigest()[:8]}
+    records = load_records(settings)
+
+    jobs = [(f"{mode}/{q['id']}", mode, q) for mode in ANSWER_MODES for q in questions]
+    for key, mode, q in jobs:
+        if key in records:
+            continue
+        print(f"Answering {key}", flush=True)
+        answer = answer_question(writer, index, q["question"], top_k=top_k, mode=mode)
+        records[key] = {
+            "question": q["question"],
+            "expected": q["expected_answer"],
+            "answer": answer.text,
+            "found": answer.found,
+            "judge": None,
+            "citations": [
+                {"filename": c.chunk.filename, "page": c.chunk.page, "chunk_id": c.chunk.chunk_id}
+                for c in answer.citations
+            ],
+        }
+        save_records(settings, records)
+        time.sleep(delay)
+
+    for key, _, q in jobs:
+        record = records[key]
+        if record["judge"] or not q["evidence"]:
+            continue
+        if not record["found"]:
+            record["judge"] = "WRONG"  # the papers do contain an answer
+            continue
+        print(f"Grading {key}", flush=True)
+        verdict = judge.generate(
+            JUDGE_INSTRUCTIONS,
+            f"Question: {q['question']}\n\nReference answer: {q['expected_answer']}"
+            f"\n\nAnswer to grade: {record['answer']}",
+        ).strip(" .*").upper()
+        if verdict not in JUDGE_POINTS:
+            sys.exit(f"Unexpected verdict for {key}: {verdict}")
+        record["judge"] = verdict
+        save_records(settings, records)
+        time.sleep(delay)
+    save_records(settings, records)
     return settings, records
 
 
@@ -226,7 +247,7 @@ def score_answers(index: DocumentIndex, questions: list[dict], records: dict) ->
             if not q["evidence"]:
                 declined.append(not record["found"])
                 continue
-            judged.append(JUDGE_POINTS.get(record["judge"], 0.0))
+            judged.append(JUDGE_POINTS[record["judge"]])
             answer = record["answer"].lower()
             facts_present.append(
                 all(any(o.lower() in answer for o in options) for options in q["key_facts"])
