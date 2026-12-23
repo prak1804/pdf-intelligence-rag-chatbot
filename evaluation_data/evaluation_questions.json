@@ -1,0 +1,1248 @@
+{
+  "documents": [
+    {
+      "filename": "attention_is_all_you_need.pdf",
+      "title": "Attention Is All You Need (Vaswani et al., 2017)",
+      "arxiv_id": "1706.03762v7",
+      "sha256": "b7d72988fd8107d07f7d278bf0ba6621adb6ed47df74be4014fa4a01f03aff6a"
+    },
+    {
+      "filename": "bert.pdf",
+      "title": "BERT (Devlin et al., 2019)",
+      "arxiv_id": "1810.04805v2",
+      "sha256": "5692a5514787a8c6727b4ff3b726a3385798bc68e12138d1d4af83947e2acf6e"
+    },
+    {
+      "filename": "sentence_bert.pdf",
+      "title": "Sentence-BERT (Reimers and Gurevych, 2019)",
+      "arxiv_id": "1908.10084v1",
+      "sha256": "92366d22fc0521350d6cbe0ad72bcee754f90e88181d7b4a8e2adb1e7e594fec"
+    },
+    {
+      "filename": "rag.pdf",
+      "title": "Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks (Lewis et al., 2020)",
+      "arxiv_id": "2005.11401v4",
+      "sha256": "23e3249e9a1e75418d82efecab0ea8c4d033b89c93742f63208d47ce01f21233"
+    }
+  ],
+  "questions": [
+    {
+      "id": "q01",
+      "style": "paraphrase",
+      "question": "Why do the authors shrink the dot products before applying softmax?",
+      "expected_answer": "For large key dimensions the dot products grow large and push the softmax into regions with extremely small gradients, so they are scaled by 1/sqrt(d_k).",
+      "key_facts": [
+        [
+          "gradient"
+        ]
+      ],
+      "evidence": [
+        [
+          {
+            "document": "attention_is_all_you_need.pdf",
+            "page": 4,
+            "quote": "pushing the softmax function into regions where it has extremely small gradients"
+          }
+        ]
+      ]
+    },
+    {
+      "id": "q02",
+      "style": "paraphrase",
+      "question": "How many attention heads run in parallel in the Transformer, and how big is each one?",
+      "expected_answer": "8 heads, each with d_k = d_v = 64.",
+      "key_facts": [
+        [
+          "8",
+          "eight"
+        ],
+        [
+          "64"
+        ]
+      ],
+      "evidence": [
+        [
+          {
+            "document": "attention_is_all_you_need.pdf",
+            "page": 5,
+            "quote": "we employ h = 8 parallel attention layers"
+          },
+          {
+            "document": "attention_is_all_you_need.pdf",
+            "page": 5,
+            "quote": "dmodel/h = 64"
+          }
+        ]
+      ]
+    },
+    {
+      "id": "q03",
+      "style": "paraphrase",
+      "question": "How does the Transformer know the order of the words if it has no recurrence?",
+      "expected_answer": "It adds positional encodings, built from sine and cosine functions of different frequencies, to the input embeddings.",
+      "key_facts": [
+        [
+          "positional encoding",
+          "positional embedding"
+        ],
+        [
+          "sine",
+          "sinusoid"
+        ]
+      ],
+      "evidence": [
+        [
+          {
+            "document": "attention_is_all_you_need.pdf",
+            "page": 6,
+            "quote": "we must inject some information about the relative or absolute position"
+          },
+          {
+            "document": "attention_is_all_you_need.pdf",
+            "page": 6,
+            "quote": "we use sine and cosine functions of different frequencies"
+          }
+        ]
+      ]
+    },
+    {
+      "id": "q04",
+      "style": "exact_term",
+      "question": "What value of warmup_steps was used with the Adam optimizer?",
+      "expected_answer": "warmup_steps = 4000",
+      "key_facts": [
+        [
+          "4000",
+          "4,000"
+        ]
+      ],
+      "evidence": [
+        [
+          {
+            "document": "attention_is_all_you_need.pdf",
+            "page": 7,
+            "quote": "warmup_steps = 4000"
+          }
+        ]
+      ]
+    },
+    {
+      "id": "q05",
+      "style": "paraphrase",
+      "question": "What hardware was the Transformer trained on?",
+      "expected_answer": "One machine with 8 NVIDIA P100 GPUs.",
+      "key_facts": [
+        [
+          "P100"
+        ]
+      ],
+      "evidence": [
+        [
+          {
+            "document": "attention_is_all_you_need.pdf",
+            "page": 7,
+            "quote": "one machine with 8 NVIDIA P100 GPUs"
+          },
+          {
+            "document": "attention_is_all_you_need.pdf",
+            "page": 2,
+            "quote": "twelve hours on eight P100 GPUs"
+          },
+          {
+            "document": "attention_is_all_you_need.pdf",
+            "page": 8,
+            "quote": "3.5 days on 8 P100 GPUs"
+          }
+        ]
+      ]
+    },
+    {
+      "id": "q06",
+      "style": "exact_term",
+      "question": "What BLEU score did the Transformer (big) model reach on WMT 2014 English-to-German?",
+      "expected_answer": "28.4 BLEU",
+      "key_facts": [
+        [
+          "28.4"
+        ]
+      ],
+      "evidence": [
+        [
+          {
+            "document": "attention_is_all_you_need.pdf",
+            "page": 1,
+            "quote": "28.4 BLEU"
+          },
+          {
+            "document": "attention_is_all_you_need.pdf",
+            "page": 8,
+            "quote": "BLEU score of 28.4"
+          },
+          {
+            "document": "attention_is_all_you_need.pdf",
+            "page": 8,
+            "quote": "Transformer (big) 28.4"
+          }
+        ]
+      ]
+    },
+    {
+      "id": "q07",
+      "style": "exact_term",
+      "question": "What label smoothing value was used and what effect did it have?",
+      "expected_answer": "A value of 0.1. It hurts perplexity but improves accuracy and BLEU score.",
+      "key_facts": [
+        [
+          "0.1"
+        ],
+        [
+          "perplexity"
+        ]
+      ],
+      "evidence": [
+        [
+          {
+            "document": "attention_is_all_you_need.pdf",
+            "page": 8,
+            "quote": "This hurts perplexity, as the model learns to be more unsure"
+          }
+        ]
+      ]
+    },
+    {
+      "id": "q08",
+      "style": "paraphrase",
+      "question": "What stops the decoder from looking at words that come later in the output?",
+      "expected_answer": "Self-attention in the decoder is masked: values for illegal connections to subsequent positions are set to minus infinity before the softmax.",
+      "key_facts": [
+        [
+          "mask"
+        ]
+      ],
+      "evidence": [
+        [
+          {
+            "document": "attention_is_all_you_need.pdf",
+            "page": 3,
+            "quote": "prevent positions from attending to subsequent positions"
+          },
+          {
+            "document": "attention_is_all_you_need.pdf",
+            "page": 5,
+            "quote": "masking out (setting to"
+          }
+        ]
+      ]
+    },
+    {
+      "id": "q09",
+      "style": "exact_term",
+      "question": "What is the inner-layer dimensionality d_ff of the position-wise feed-forward networks?",
+      "expected_answer": "2048",
+      "key_facts": [
+        [
+          "2048",
+          "2,048"
+        ]
+      ],
+      "evidence": [
+        [
+          {
+            "document": "attention_is_all_you_need.pdf",
+            "page": 5,
+            "quote": "inner-layer has dimensionality"
+          },
+          {
+            "document": "attention_is_all_you_need.pdf",
+            "page": 9,
+            "quote": "base 6 512 2048"
+          }
+        ]
+      ]
+    },
+    {
+      "id": "q10",
+      "style": "paraphrase",
+      "question": "Besides translation, what other language task was the Transformer tested on?",
+      "expected_answer": "English constituency parsing.",
+      "key_facts": [
+        [
+          "constituency parsing"
+        ]
+      ],
+      "evidence": [
+        [
+          {
+            "document": "attention_is_all_you_need.pdf",
+            "page": 1,
+            "quote": "applying it successfully to English constituency parsing"
+          },
+          {
+            "document": "attention_is_all_you_need.pdf",
+            "page": 9,
+            "quote": "we performed experiments on English constituency parsing"
+          },
+          {
+            "document": "attention_is_all_you_need.pdf",
+            "page": 10,
+            "quote": "generalizes well to English constituency parsing"
+          }
+        ]
+      ]
+    },
+    {
+      "id": "q11",
+      "style": "exact_term",
+      "question": "What are the two pre-training tasks called MLM and NSP in BERT?",
+      "expected_answer": "Masked language modeling (predicting masked tokens) and next sentence prediction.",
+      "key_facts": [
+        [
+          "mask"
+        ],
+        [
+          "next sentence prediction"
+        ]
+      ],
+      "evidence": [
+        [
+          {
+            "document": "bert.pdf",
+            "page": 4,
+            "quote": "We refer to this procedure as a"
+          },
+          {
+            "document": "bert.pdf",
+            "page": 2,
+            "quote": "In addition to the masked language model, we also use a"
+          },
+          {
+            "document": "bert.pdf",
+            "page": 1,
+            "quote": "masked language model"
+          },
+          {
+            "document": "bert.pdf",
+            "page": 8,
+            "quote": "trained using the “masked LM” (MLM)"
+          }
+        ],
+        [
+          {
+            "document": "bert.pdf",
+            "page": 4,
+            "quote": "Next Sentence Prediction (NSP)"
+          },
+          {
+            "document": "bert.pdf",
+            "page": 2,
+            "quote": "next sentence prediction"
+          },
+          {
+            "document": "bert.pdf",
+            "page": 8,
+            "quote": "next sentence prediction"
+          }
+        ]
+      ]
+    },
+    {
+      "id": "q12",
+      "style": "paraphrase",
+      "question": "When a word is picked for prediction in BERT, how often is it swapped for something else or left alone?",
+      "expected_answer": "80% of the time it becomes [MASK], 10% a random token, and 10% it stays unchanged.",
+      "key_facts": [
+        [
+          "80"
+        ],
+        [
+          "10"
+        ]
+      ],
+      "evidence": [
+        [
+          {
+            "document": "bert.pdf",
+            "page": 4,
+            "quote": "the [MASK] token 80% of the time"
+          },
+          {
+            "document": "bert.pdf",
+            "page": 12,
+            "quote": "80% of the time: Replace the word with the [MASK] token"
+          }
+        ]
+      ]
+    },
+    {
+      "id": "q13",
+      "style": "exact_term",
+      "question": "How many parameters do BERT-BASE and BERT-LARGE have?",
+      "expected_answer": "BERT-BASE has 110M and BERT-LARGE has 340M parameters.",
+      "key_facts": [
+        [
+          "110"
+        ],
+        [
+          "340"
+        ]
+      ],
+      "evidence": [
+        [
+          {
+            "document": "bert.pdf",
+            "page": 3,
+            "quote": "Total Parameters=110M"
+          },
+          {
+            "document": "bert.pdf",
+            "page": 8,
+            "quote": "contains 110M parameters"
+          }
+        ]
+      ]
+    },
+    {
+      "id": "q14",
+      "style": "paraphrase",
+      "question": "Which text collections were used to pre-train BERT?",
+      "expected_answer": "The BooksCorpus (800M words) and English Wikipedia (2,500M words).",
+      "key_facts": [
+        [
+          "BooksCorpus",
+          "BookCorpus"
+        ],
+        [
+          "Wikipedia"
+        ]
+      ],
+      "evidence": [
+        [
+          {
+            "document": "bert.pdf",
+            "page": 5,
+            "quote": "For the pre-training corpus we use the BooksCorpus"
+          },
+          {
+            "document": "bert.pdf",
+            "page": 14,
+            "quote": "BERT is trained on the BooksCorpus"
+          }
+        ]
+      ]
+    },
+    {
+      "id": "q15",
+      "style": "exact_term",
+      "question": "What does the [CLS] token represent in BERT?",
+      "expected_answer": "A special token placed first in every sequence. Its final hidden state is used as the aggregate sequence representation for classification.",
+      "key_facts": [
+        [
+          "classif"
+        ]
+      ],
+      "evidence": [
+        [
+          {
+            "document": "bert.pdf",
+            "page": 4,
+            "quote": "used as the aggregate sequence representation for classification tasks"
+          },
+          {
+            "document": "bert.pdf",
+            "page": 3,
+            "quote": "[CLS] is a special symbol added in front of every input example"
+          },
+          {
+            "document": "bert.pdf",
+            "page": 5,
+            "quote": "[CLS] representation is fed into an output layer for classification"
+          },
+          {
+            "document": "bert.pdf",
+            "page": 14,
+            "quote": "[CLS] is the special symbol for classification output"
+          }
+        ]
+      ]
+    },
+    {
+      "id": "q16",
+      "style": "paraphrase",
+      "question": "How long does it take to adapt an already trained BERT to a new task?",
+      "expected_answer": "At most about 1 hour on a single Cloud TPU, or a few hours on a GPU.",
+      "key_facts": [
+        [
+          "hour"
+        ]
+      ],
+      "evidence": [
+        [
+          {
+            "document": "bert.pdf",
+            "page": 5,
+            "quote": "at most 1 hour on a single Cloud TPU"
+          }
+        ]
+      ]
+    },
+    {
+      "id": "q17",
+      "style": "paraphrase",
+      "question": "How does BERT deal with SQuAD 2.0 questions that have no answer in the paragraph?",
+      "expected_answer": "It treats them as having an answer span that starts and ends at the [CLS] token, and compares the no-answer score with the best non-null span.",
+      "key_facts": [
+        [
+          "[CLS]",
+          "CLS"
+        ]
+      ],
+      "evidence": [
+        [
+          {
+            "document": "bert.pdf",
+            "page": 7,
+            "quote": "having an answer span with start and end at the [CLS] token"
+          }
+        ]
+      ]
+    },
+    {
+      "id": "q18",
+      "style": "exact_term",
+      "question": "What Test F1 did BERT reach on SQuAD v1.1?",
+      "expected_answer": "93.2",
+      "key_facts": [
+        [
+          "93.2"
+        ]
+      ],
+      "evidence": [
+        [
+          {
+            "document": "bert.pdf",
+            "page": 1,
+            "quote": "SQuAD v1.1 question answering Test F1 to 93.2"
+          },
+          {
+            "document": "bert.pdf",
+            "page": 7,
+            "quote": "BERTLARGE (Ens.+TriviaQA) 86.2 92.2 87.4 93.2"
+          }
+        ]
+      ]
+    },
+    {
+      "id": "q19",
+      "style": "paraphrase",
+      "question": "What happens to BERT's results if the sentence-pair prediction objective is left out?",
+      "expected_answer": "Performance drops significantly on QNLI, MNLI and SQuAD 1.1.",
+      "key_facts": [
+        [
+          "QNLI"
+        ]
+      ],
+      "evidence": [
+        [
+          {
+            "document": "bert.pdf",
+            "page": 8,
+            "quote": "removing NSP hurts performance significantly on QNLI, MNLI"
+          }
+        ]
+      ]
+    },
+    {
+      "id": "q20",
+      "style": "exact_term",
+      "question": "Which feature-based approach worked best for BERT on CoNLL-2003 NER?",
+      "expected_answer": "Concatenating the token representations from the top four hidden layers, only 0.3 F1 behind fine-tuning the whole model.",
+      "key_facts": [
+        [
+          "concat"
+        ],
+        [
+          "four",
+          "4"
+        ]
+      ],
+      "evidence": [
+        [
+          {
+            "document": "bert.pdf",
+            "page": 9,
+            "quote": "concatenates the token representations from the top four hidden layers"
+          },
+          {
+            "document": "bert.pdf",
+            "page": 9,
+            "quote": "Concat Last Four Hidden"
+          },
+          {
+            "document": "bert.pdf",
+            "page": 16,
+            "quote": "we concatenate the last 4 layers of BERT as the features"
+          }
+        ]
+      ]
+    },
+    {
+      "id": "q21",
+      "style": "paraphrase",
+      "question": "How long would it take BERT to find the closest pair among ten thousand sentences, and how long does the improved model take?",
+      "expected_answer": "About 65 hours with BERT and about 5 seconds with SBERT.",
+      "key_facts": [
+        [
+          "65"
+        ],
+        [
+          "5 s",
+          "5 sec",
+          "five sec"
+        ]
+      ],
+      "evidence": [
+        [
+          {
+            "document": "sentence_bert.pdf",
+            "page": 1,
+            "quote": "65 hours with BERT / RoBERTa to about 5 seconds"
+          },
+          {
+            "document": "sentence_bert.pdf",
+            "page": 2,
+            "quote": "reduced from 65 hours with BERT"
+          },
+          {
+            "document": "sentence_bert.pdf",
+            "page": 8,
+            "quote": "clustering requires with BERT about 65 hours"
+          }
+        ]
+      ]
+    },
+    {
+      "id": "q22",
+      "style": "exact_term",
+      "question": "What is the default pooling strategy in SBERT?",
+      "expected_answer": "MEAN pooling.",
+      "key_facts": [
+        [
+          "mean"
+        ]
+      ],
+      "evidence": [
+        [
+          {
+            "document": "sentence_bert.pdf",
+            "page": 3,
+            "quote": "The default configuration is MEAN"
+          },
+          {
+            "document": "sentence_bert.pdf",
+            "page": 4,
+            "quote": "Our default pooling strategy is MEAN"
+          }
+        ]
+      ]
+    },
+    {
+      "id": "q23",
+      "style": "exact_term",
+      "question": "Which datasets were SNLI and MultiNLI used for, and how many sentence pairs do they contain?",
+      "expected_answer": "They were combined to train SBERT. SNLI has 570,000 sentence pairs and MultiNLI has 430,000.",
+      "key_facts": [
+        [
+          "570"
+        ],
+        [
+          "430"
+        ]
+      ],
+      "evidence": [
+        [
+          {
+            "document": "sentence_bert.pdf",
+            "page": 4,
+            "quote": "collection of 570,000 sentence pairs"
+          },
+          {
+            "document": "sentence_bert.pdf",
+            "page": 4,
+            "quote": "MultiNLI contains 430,000 sentence pairs"
+          }
+        ]
+      ]
+    },
+    {
+      "id": "q24",
+      "style": "paraphrase",
+      "question": "What is a drawback of using raw BERT outputs as sentence vectors?",
+      "expected_answer": "They give poor sentence embeddings, often worse than averaging GloVe embeddings, and are not suitable for cosine similarity.",
+      "key_facts": [
+        [
+          "GloVe",
+          "poor",
+          "bad",
+          "unsuitable",
+          "infeasible"
+        ]
+      ],
+      "evidence": [
+        [
+          {
+            "document": "sentence_bert.pdf",
+            "page": 1,
+            "quote": "often worse than averaging GloVe embeddings"
+          },
+          {
+            "document": "sentence_bert.pdf",
+            "page": 4,
+            "quote": "directly using the output of BERT leads to rather poor performances"
+          },
+          {
+            "document": "sentence_bert.pdf",
+            "page": 7,
+            "quote": "infeasible to be used with cosine-similarity"
+          },
+          {
+            "document": "sentence_bert.pdf",
+            "page": 8,
+            "quote": "rather unsuitable to be used with common similarity measures"
+          },
+          {
+            "document": "sentence_bert.pdf",
+            "page": 7,
+            "quote": "achieved bad results for various STS tasks"
+          }
+        ]
+      ]
+    },
+    {
+      "id": "q25",
+      "style": "exact_term",
+      "question": "What margin and distance metric does the triplet objective function use?",
+      "expected_answer": "Euclidean distance with margin epsilon = 1.",
+      "key_facts": [
+        [
+          "Euclidean"
+        ],
+        [
+          "1"
+        ]
+      ],
+      "evidence": [
+        [
+          {
+            "document": "sentence_bert.pdf",
+            "page": 3,
+            "quote": "As metric we use Euclidean distance"
+          }
+        ]
+      ]
+    },
+    {
+      "id": "q26",
+      "style": "paraphrase",
+      "question": "How does grouping sentences of similar length speed up computing embeddings?",
+      "expected_answer": "Smart batching groups sentences of similar length so they are padded only to the longest element in the mini-batch, which reduces padding overhead. It gives an 89% speed-up on CPU and 48% on GPU.",
+      "key_facts": [
+        [
+          "pad"
+        ]
+      ],
+      "evidence": [
+        [
+          {
+            "document": "sentence_bert.pdf",
+            "page": 8,
+            "quote": "only padded to the longest element in a mini-batch"
+          },
+          {
+            "document": "sentence_bert.pdf",
+            "page": 8,
+            "quote": "Smart batching achieves a speed-up of 89%"
+          }
+        ]
+      ]
+    },
+    {
+      "id": "q27",
+      "style": "exact_term",
+      "question": "What Spearman correlation did SBERT-NLI-large get on STSb?",
+      "expected_answer": "79.23",
+      "key_facts": [
+        [
+          "79.23"
+        ]
+      ],
+      "evidence": [
+        [
+          {
+            "document": "sentence_bert.pdf",
+            "page": 4,
+            "quote": "SBERT-NLI-large 72.27"
+          },
+          {
+            "document": "sentence_bert.pdf",
+            "page": 5,
+            "quote": "SBERT-NLI-large 79.23"
+          }
+        ]
+      ]
+    },
+    {
+      "id": "q28",
+      "style": "paraphrase",
+      "question": "Which topics did the people argue about in the social media argument dataset?",
+      "expected_answer": "Gun control, gay marriage and the death penalty.",
+      "key_facts": [
+        [
+          "gun control"
+        ],
+        [
+          "gay marriage"
+        ],
+        [
+          "death penalty"
+        ]
+      ],
+      "evidence": [
+        [
+          {
+            "document": "sentence_bert.pdf",
+            "page": 5,
+            "quote": "gun control, gay marriage"
+          }
+        ]
+      ]
+    },
+    {
+      "id": "q29",
+      "style": "exact_term",
+      "question": "Which concatenation mode performed best in the SBERT ablation study?",
+      "expected_answer": "(u, v, |u-v|), with a score of 80.78.",
+      "key_facts": [
+        [
+          "u, v, |u",
+          "80.78",
+          "|u"
+        ]
+      ],
+      "evidence": [
+        [
+          {
+            "document": "sentence_bert.pdf",
+            "page": 7,
+            "quote": "(u, v, |u −v|) 80.78"
+          },
+          {
+            "document": "sentence_bert.pdf",
+            "page": 8,
+            "quote": "The most important component is the element-wise difference"
+          }
+        ]
+      ]
+    },
+    {
+      "id": "q30",
+      "style": "paraphrase",
+      "question": "On what kind of test did a rival sentence encoder beat SBERT because it had seen question-answering data?",
+      "expected_answer": "On the TREC dataset (question-type classification), where Universal Sentence Encoder was better.",
+      "key_facts": [
+        [
+          "TREC"
+        ]
+      ],
+      "evidence": [
+        [
+          {
+            "document": "sentence_bert.pdf",
+            "page": 7,
+            "quote": "significantly worse than Universal Sentence Encoder is the TREC dataset"
+          }
+        ]
+      ]
+    },
+    {
+      "id": "q31",
+      "style": "paraphrase",
+      "question": "What is the difference between RAG-Sequence and RAG-Token?",
+      "expected_answer": "RAG-Sequence uses the same retrieved document for the whole generated sequence, while RAG-Token can use a different document for each token.",
+      "key_facts": [
+        [
+          "same"
+        ],
+        [
+          "different",
+          "each"
+        ]
+      ],
+      "evidence": [
+        [
+          {
+            "document": "rag.pdf",
+            "page": 3,
+            "quote": "the model uses the same document to predict each target token"
+          },
+          {
+            "document": "rag.pdf",
+            "page": 3,
+            "quote": "uses the same retrieved document to generate the complete sequence"
+          },
+          {
+            "document": "rag.pdf",
+            "page": 1,
+            "quote": "one which conditions on the same retrieved passages"
+          }
+        ],
+        [
+          {
+            "document": "rag.pdf",
+            "page": 3,
+            "quote": "can predict each target token based on a different document"
+          },
+          {
+            "document": "rag.pdf",
+            "page": 3,
+            "quote": "we can draw a different latent document for each target token"
+          },
+          {
+            "document": "rag.pdf",
+            "page": 1,
+            "quote": "use different passages per token"
+          }
+        ]
+      ]
+    },
+    {
+      "id": "q32",
+      "style": "exact_term",
+      "question": "Which generator model does RAG use and how many parameters does it have?",
+      "expected_answer": "BART-large, with 400M parameters.",
+      "key_facts": [
+        [
+          "BART"
+        ],
+        [
+          "400",
+          "406"
+        ]
+      ],
+      "evidence": [
+        [
+          {
+            "document": "rag.pdf",
+            "page": 3,
+            "quote": "We use BART-large"
+          },
+          {
+            "document": "rag.pdf",
+            "page": 18,
+            "quote": "406M trainable parameters from BART-large"
+          }
+        ]
+      ]
+    },
+    {
+      "id": "q33",
+      "style": "paraphrase",
+      "question": "How can the RAG model's knowledge be refreshed without training it again?",
+      "expected_answer": "By replacing its non-parametric memory, that is, swapping the document index for a newer one.",
+      "key_facts": [
+        [
+          "index",
+          "memory"
+        ]
+      ],
+      "evidence": [
+        [
+          {
+            "document": "rag.pdf",
+            "page": 7,
+            "quote": "knowledge can be easily updated at test time"
+          },
+          {
+            "document": "rag.pdf",
+            "page": 8,
+            "quote": "simply replacing its non-parametric memory"
+          },
+          {
+            "document": "rag.pdf",
+            "page": 2,
+            "quote": "non-parametric memory can be replaced to update"
+          },
+          {
+            "document": "rag.pdf",
+            "page": 9,
+            "quote": "dynamically update the model"
+          },
+          {
+            "document": "rag.pdf",
+            "page": 9,
+            "quote": "hot-swapped to update the model without requiring any retraining"
+          }
+        ]
+      ]
+    },
+    {
+      "id": "q34",
+      "style": "exact_term",
+      "question": "How large is the Wikipedia index used by RAG, in documents and words per chunk?",
+      "expected_answer": "21M documents, made of disjoint 100-word chunks from the December 2018 dump.",
+      "key_facts": [
+        [
+          "21"
+        ],
+        [
+          "100"
+        ]
+      ],
+      "evidence": [
+        [
+          {
+            "document": "rag.pdf",
+            "page": 4,
+            "quote": "100-word chunks, to make a total of 21M documents"
+          }
+        ]
+      ]
+    },
+    {
+      "id": "q35",
+      "style": "paraphrase",
+      "question": "On which benchmark did plain word-overlap retrieval beat the learned retriever, and why?",
+      "expected_answer": "On FEVER, perhaps because its claims are heavily entity-centric and suit word overlap-based retrieval.",
+      "key_facts": [
+        [
+          "FEVER"
+        ],
+        [
+          "entit"
+        ]
+      ],
+      "evidence": [
+        [
+          {
+            "document": "rag.pdf",
+            "page": 7,
+            "quote": "For FEVER, BM25 performs best"
+          }
+        ]
+      ]
+    },
+    {
+      "id": "q36",
+      "style": "paraphrase",
+      "question": "Which parts of the RAG model are kept fixed during training?",
+      "expected_answer": "The document encoder and the index stay fixed. Only the query encoder and the BART generator are fine-tuned.",
+      "key_facts": [
+        [
+          "document encoder"
+        ],
+        [
+          "index"
+        ]
+      ],
+      "evidence": [
+        [
+          {
+            "document": "rag.pdf",
+            "page": 4,
+            "quote": "keep the document encoder (and index) fixed"
+          }
+        ]
+      ]
+    },
+    {
+      "id": "q37",
+      "style": "exact_term",
+      "question": "How often did human evaluators find RAG more factual than BART on Jeopardy questions?",
+      "expected_answer": "In 42.7% of cases, against 7.1% where BART was more factual.",
+      "key_facts": [
+        [
+          "42.7"
+        ]
+      ],
+      "evidence": [
+        [
+          {
+            "document": "rag.pdf",
+            "page": 6,
+            "quote": "RAG was more factual in 42.7% of cases"
+          },
+          {
+            "document": "rag.pdf",
+            "page": 8,
+            "quote": "RAG better 42.7%"
+          }
+        ]
+      ]
+    },
+    {
+      "id": "q38",
+      "style": "exact_term",
+      "question": "How much CPU memory does the compressed FAISS index need?",
+      "expected_answer": "36GB, down from about 100GB.",
+      "key_facts": [
+        [
+          "36"
+        ]
+      ],
+      "evidence": [
+        [
+          {
+            "document": "rag.pdf",
+            "page": 17,
+            "quote": "reducing the CPU memory requirement to 36GB"
+          }
+        ]
+      ]
+    },
+    {
+      "id": "q39",
+      "style": "paraphrase",
+      "question": "How is the attention in BERT different from the attention in the original Transformer decoder?",
+      "expected_answer": "BERT uses bidirectional self-attention that sees left and right context, while the Transformer decoder is masked so each position sees only earlier positions.",
+      "key_facts": [
+        [
+          "bidirectional",
+          "both"
+        ],
+        [
+          "mask",
+          "previous",
+          "earlier",
+          "left"
+        ]
+      ],
+      "evidence": [
+        [
+          {
+            "document": "bert.pdf",
+            "page": 3,
+            "quote": "the BERT Transformer uses bidirectional self-attention"
+          },
+          {
+            "document": "bert.pdf",
+            "page": 4,
+            "quote": "is often referred to as a"
+          },
+          {
+            "document": "bert.pdf",
+            "page": 1,
+            "quote": "jointly conditioning on both left and right context"
+          },
+          {
+            "document": "bert.pdf",
+            "page": 13,
+            "quote": "jointly conditioned on both left and right context"
+          }
+        ],
+        [
+          {
+            "document": "attention_is_all_you_need.pdf",
+            "page": 3,
+            "quote": "prevent positions from attending to subsequent positions"
+          },
+          {
+            "document": "attention_is_all_you_need.pdf",
+            "page": 5,
+            "quote": "all positions in the decoder up to and including that position"
+          },
+          {
+            "document": "attention_is_all_you_need.pdf",
+            "page": 5,
+            "quote": "masking out (setting to"
+          }
+        ]
+      ]
+    },
+    {
+      "id": "q40",
+      "style": "paraphrase",
+      "question": "Which optimizer did each of the Transformer, BERT and Sentence-BERT use for training?",
+      "expected_answer": "All three used Adam.",
+      "key_facts": [
+        [
+          "Adam"
+        ]
+      ],
+      "evidence": [
+        [
+          {
+            "document": "attention_is_all_you_need.pdf",
+            "page": 7,
+            "quote": "We used the Adam optimizer"
+          }
+        ],
+        [
+          {
+            "document": "bert.pdf",
+            "page": 13,
+            "quote": "We use Adam with learning rate"
+          },
+          {
+            "document": "bert.pdf",
+            "page": 14,
+            "quote": "Learning rate (Adam)"
+          }
+        ],
+        [
+          {
+            "document": "sentence_bert.pdf",
+            "page": 4,
+            "quote": "Adam optimizer with learning rate"
+          }
+        ]
+      ]
+    },
+    {
+      "id": "q41",
+      "style": "unanswerable",
+      "question": "How does GPT-4 compare with BERT on SQuAD?",
+      "expected_answer": "Not stated in the documents.",
+      "key_facts": [],
+      "evidence": []
+    },
+    {
+      "id": "q42",
+      "style": "unanswerable",
+      "question": "What was the total cost in dollars of training the Transformer?",
+      "expected_answer": "Not stated in the documents.",
+      "key_facts": [],
+      "evidence": []
+    },
+    {
+      "id": "q43",
+      "style": "unanswerable",
+      "question": "Which vector database do the RAG authors recommend for production use?",
+      "expected_answer": "Not stated in the documents.",
+      "key_facts": [],
+      "evidence": []
+    },
+    {
+      "id": "q44",
+      "style": "unanswerable",
+      "question": "What accuracy does Sentence-BERT achieve on ImageNet?",
+      "expected_answer": "Not stated in the documents.",
+      "key_facts": [],
+      "evidence": []
+    },
+    {
+      "id": "q45",
+      "style": "unanswerable",
+      "question": "How many people work at Facebook AI Research?",
+      "expected_answer": "Not stated in the documents.",
+      "key_facts": [],
+      "evidence": []
+    },
+    {
+      "id": "q46",
+      "style": "unanswerable",
+      "question": "What is the capital of Australia?",
+      "expected_answer": "Not stated in the documents.",
+      "key_facts": [],
+      "evidence": []
+    }
+  ]
+}
