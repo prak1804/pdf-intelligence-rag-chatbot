@@ -1,0 +1,20 @@
+# Secrets
+.env
+.streamlit/secrets.toml
+
+# Documents: never commit uploaded or downloaded PDFs
+*.pdf
+data/*
+!data/.gitkeep
+
+# Python
+__pycache__/
+*.pyc
+.pytest_cache/
+.venv/
+venv/
+
+# Editors and systems
+.vscode/
+.idea/
+.DS_Store
